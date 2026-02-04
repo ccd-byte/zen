@@ -1,0 +1,158 @@
+/* App-specific styles */
+
+/* Ensure smooth scroll behavior */
+html {
+  scroll-behavior: auto;
+}
+
+/* Pin spacer styling */
+.pin-spacer {
+  background: transparent !important;
+}
+
+/* Section transitions */
+section {
+  will-change: transform, opacity;
+}
+
+/* Image hover effects */
+.card-shadow img {
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-shadow:hover img {
+  transform: scale(1.02);
+}
+
+/* Button ripple effect */
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:active::after,
+.btn-secondary:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Service card hover */
+.service-card {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Outcome tile hover */
+.outcome-tile {
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.outcome-tile:hover {
+  border-color: rgba(255, 106, 61, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Process step hover */
+.process-step {
+  transition: border-color 0.3s ease;
+}
+
+.process-step:hover {
+  border-color: rgba(255, 106, 61, 0.3);
+}
+
+/* Pricing card hover */
+.pricing-card {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.5);
+}
+
+/* FAQ item hover */
+.faq-item button {
+  transition: background-color 0.3s ease;
+}
+
+.faq-item button:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Form input focus states */
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 2px rgba(255, 106, 61, 0.1);
+}
+
+/* Navigation blur backdrop */
+nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Mobile menu animation */
+@media (max-width: 1024px) {
+  .mobile-menu-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  
+  .mobile-menu-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .card-shadow img {
+    transition: none;
+  }
+  
+  .service-card,
+  .outcome-tile,
+  .process-step,
+  .pricing-card {
+    transition: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .btn-primary {
+    border: 2px solid currentColor;
+  }
+  
+  .hairline {
+    background: rgba(242, 242, 242, 0.3);
+  }
+}
